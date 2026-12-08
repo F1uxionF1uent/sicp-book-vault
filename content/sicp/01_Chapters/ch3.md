@@ -1,5 +1,5 @@
 ---
-title: SICP — Chapter 3: Modularity, Objects, and State
+title: "SICP — Chapter 3: Modularity, Objects, and State"
 lang: en
 tags: [sicp, chapter-3]
 ---
