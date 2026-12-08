@@ -1,5 +1,5 @@
 ---
-title: SICP — Chapter 5: Computing with Register Machines
+title: "SICP — Chapter 5: Computing with Register Machines"
 lang: en
 tags: [sicp, chapter-5]
 ---

@@ -1,5 +1,5 @@
 ---
-title: SICP — Chapter 2: Building Abstractions with Data
+title: "SICP — Chapter 2: Building Abstractions with Data"
 lang: en
 tags: [sicp, chapter-2]
 ---

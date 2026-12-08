@@ -1,5 +1,5 @@
 ---
-title: SICP — Chapter 4: Metalinguistic Abstraction
+title: "SICP — Chapter 4: Metalinguistic Abstraction"
 lang: en
 tags: [sicp, chapter-4]
 ---

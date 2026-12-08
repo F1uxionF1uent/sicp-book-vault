@@ -1,5 +1,5 @@
 ---
-title: SICP — Chapter 1: Building Abstractions with Procedures
+title: "SICP — Chapter 1: Building Abstractions with Procedures"
 lang: en
 tags: [sicp, chapter-1]
 ---
