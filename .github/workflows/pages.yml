@@ -1,0 +1,61 @@
+name: Build and deploy Quartz
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: bash tooling/quartz/stage-workspace.sh
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: .quartz-build/package-lock.json
+      - run: npm ci
+        working-directory: .quartz-build
+      - run: npm ci --prefix quartz/components/atlas-graph
+        working-directory: .quartz-build
+      - run: npx tsc --noEmit
+        working-directory: .quartz-build
+      - run: npx quartz build
+        working-directory: .quartz-build
+      - name: Check all pages and build developer reading path
+        run: node tooling/quartz/verify-publication.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .quartz-build/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

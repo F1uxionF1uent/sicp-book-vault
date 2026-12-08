@@ -1,0 +1,150 @@
+configuration:
+  pageTitle: "SITE_TITLE"
+  pageTitleSuffix: ''
+  enableSPA: true
+  enablePopovers: true
+  prefetch: viewport
+  locale: fa-IR
+  baseUrl: "SITE_BASE_URL"
+  ignorePatterns:
+  - private
+  - .obsidian
+  theme:
+    fontOrigin: local
+    cdnCaching: true
+    typography:
+      header: Estedad
+      body: Estedad
+      code: monospace
+    colors:
+      lightMode:
+        light: '#ffffff'
+        lightgray: '#dce5f2'
+        gray: '#526580'
+        darkgray: '#263853'
+        dark: '#071225'
+        secondary: '#102e5a'
+        tertiary: '#174b86'
+        highlight: '#224f8620'
+        textHighlight: '#c8ddf5'
+      darkMode:
+        light: '#000000'
+        lightgray: '#162a47'
+        gray: '#9aadc7'
+        darkgray: '#dce9fb'
+        dark: '#ffffff'
+        secondary: '#a4caff'
+        tertiary: '#d7e8ff'
+        highlight: '#17437460'
+        textHighlight: '#234b7a'
+  links:
+    markdownLinkResolution: shortest
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+plugins:
+- source: '@quartz-community/created-modified-date'
+  enabled: true
+  options:
+    defaultDateType: modified
+    priority:
+    - frontmatter
+    - filesystem
+  order: 10
+- source: '@quartz-community/syntax-highlighting'
+  enabled: true
+  options:
+    theme:
+      light: github-light
+      dark: github-dark
+    keepBackground: false
+  order: 20
+- source: '@quartz-community/github-flavored-markdown'
+  enabled: true
+  order: 30
+- source: '@quartz-community/obsidian-flavored-markdown'
+  enabled: true
+  options:
+    enableInHtmlEmbed: false
+    enableCheckbox: true
+  order: 40
+- source: '@quartz-community/table-of-contents'
+  enabled: true
+  order: 50
+  layout:
+    position: right
+    priority: 30
+- source: '@quartz-community/description'
+  enabled: true
+  order: 70
+- source: '@quartz-community/latex'
+  enabled: true
+  options:
+    renderEngine: katex
+    katexOptions:
+      output: htmlAndMathml
+  order: 80
+- source: '@quartz-community/alias-redirects'
+  enabled: true
+- source: '@quartz-community/favicon'
+  enabled: true
+- source: '@quartz-community/content-page'
+  enabled: true
+- source: '@quartz-community/folder-page'
+  enabled: true
+- source: '@quartz-community/tag-page'
+  enabled: true
+- source: '@quartz-community/search'
+  enabled: true
+  layout:
+    position: left
+    priority: 20
+    group: toolbar
+    groupOptions:
+      grow: true
+- source: '@quartz-community/backlinks'
+  enabled: true
+  layout:
+    position: right
+    priority: 50
+- source: '@quartz-community/article-title'
+  enabled: true
+  layout:
+    position: beforeBody
+    priority: 10
+- source: '@quartz-community/tag-list'
+  enabled: true
+  layout:
+    position: beforeBody
+    priority: 30
+- source: '@quartz-community/page-title'
+  enabled: true
+  layout:
+    position: left
+    priority: 10
+- source: '@quartz-community/darkmode'
+  enabled: true
+  layout:
+    position: left
+    priority: 30
+    group: toolbar
+- source: '@quartz-community/reader-mode'
+  enabled: true
+  layout:
+    position: left
+    priority: 35
+    group: toolbar
+layout:
+  groups:
+    toolbar:
+      priority: 35
+      direction: row
+      gap: 0.5rem
+  byPageType:
+    content: {}
+    folder:
+      positions:
+        right: []
+    tag:
+      positions:
+        right: []
