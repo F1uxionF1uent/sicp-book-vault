@@ -1,73 +1,14 @@
-# Quartz Farsi Template
+# SICP — Obsidian Vault
 
-قالب ویکی فارسی برای انتشار پوشه‌ای از فایل‌های Markdown با Quartz 5.4.2 و GitHub Pages. متن، تصویر و فایل‌های همراه در `content/` کنار هم می‌مانند. صفحه‌ها به شمارهٔ فصل یا موضوع خاصی وابسته نیستند.
+این مخزن، Vault کامل کتاب **Structure and Interpretation of Computer Programs, 2nd edition** را با قالب [Quartz Farsi Template](https://github.com/F1uxionF1uent/Quartz-Farsi-Template) و رابط راست‌چین فارسی روی GitHub Pages ارائه می‌کند.
 
-## ساخت ویکی خودت
+- خانهٔ سایت: صفحهٔ GitHub Pages همین مخزن
+- محتوای اصلی: `content/sicp/`
+- متن پنج فصل، Blueprint، سه مهارت پذیرفته‌شده، نمونهٔ ردشده و گراف JSON در دسترس‌اند.
+- خروجی فصل‌ها لایه‌های verbatim و synthesis را جدا نگه می‌دارد و URIهای `book://sicp/…` را حفظ می‌کند.
 
-1. در GitHub روی **Use this template → Create a new repository** بزن. برای انتشار رایگان با GitHub Pages، مخزن عمومی بساز.
-2. در مخزن جدید، **Settings → Pages → Build and deployment → Source → GitHub Actions** را انتخاب کن.
-3. محتوای نمونهٔ `content/` را با فایل‌ها و پوشه‌های خودت جایگزین کن. `content/index.md` صفحهٔ خانه است. اگر خانه ننویسی، هنگام ساخت یک خانهٔ ساده تولید می‌شود. در ریشهٔ مخزن، مقدار `title` را در `site.json` تغییر بده.
-4. روی شاخهٔ پیش‌فرض commit کن. نتیجهٔ آزمون و نشانی سایت در **Actions → Build and deploy Quartz** می‌آید. اگر محتوا را پیش‌تر وارد کرده‌ای، همان workflow را با **Run workflow** اجرا کن.
+## Attribution و مجوز
 
-روی GitHub نشانی سایت و پیوند سورس از خود مخزن به دست می‌آید. برای انتشار در میزبان دیگر می‌توانی `baseUrl` را با دامنه و مسیر سایت پر کنی، مانند `docs.example.org/wiki`. خروجی قابل انتقال در `.quartz-build/public/` است.
+متن SICP تحت **CC BY-SA 4.0** منتشر شده است. برنامه‌های Scheme ممکن است شرایط جداگانهٔ **GPLv3** داشته باشند. فایل [انتساب و منبع](content/sicp/LICENSE_ATTRIBUTION.md) مبدأ HTML، مجوزها و تغییرات انجام‌شده را ثبت می‌کند. کد و قالب Quartz تحت مجوزهای خودشان باقی می‌مانند.
 
-## نوشتن
-
-فایل معمولی Markdown با نام فارسی یا انگلیسی کافی است. پیوند نسبی، پیوست، wikilink، برچسب، جدول، کد، فرمول KaTeX و نمودار Mermaid پشتیبانی می‌شوند. برای صفحهٔ کاملاً انگلیسی، `lang: en` را در ابتدای فایل بگذار. متن رابط فارسی است. فونت Estedad همراه قالب است.
-
-```yaml
----
-title: راهنمای نصب
-lang: fa
-order: 10
-tags: [راهنما]
-searchTerms: [نصب, installation]
-prerequisites: ["guide/start"]
----
-```
-
-تمام این فیلدها اختیاری‌اند. در مسیر قبلی/بعدی ابتدا خانه، سپس صفحه‌هایی که `order` عددی دارند و بعد بقیه بر پایهٔ مسیر فایل می‌آیند. `prerequisites` مسیر فایل‌های پیش‌نیاز از ریشهٔ محتوا بدون پسوند است. با `layout: course-map` می‌توان زیرعنوان‌های سطح سه و چهار یک صفحه را باز و بسته کرد. عنوان تصویر در Markdown به زیرنویس تبدیل می‌شود.
-
-## خواندن و استخراج
-
-- فهرست پوشه‌ها درجا باز می‌شود. جست‌وجوی تمام‌متن، پیوندهای برگشتی، گراف محلی و سراسری، حالت مطالعه و پوستهٔ روشن/تیره در رابط ویکی در دسترس‌اند.
-- **کپی / استخراج** روی صفحه‌های دارای Markdown شش قالب دارد: Markdown خواندنی، ورودی مدل زبانی، Markdown خام، HTML، بلوک‌های کد JSON و متن ساده. `llms.txt` و `llms-full.txt` در ریشهٔ سایت تولید می‌شوند.
-- برای حاشیه‌نویسی، عبارتی را انتخاب کن. یادداشت‌ها را می‌توان ویرایش، حل‌وفصل یا به‌صورت Markdown کپی کرد. دفتر بازبینی از پایین هر صفحه باز می‌شود و فهرست صفحه‌ها، اجزای متن و وضعیت بررسی را نگه می‌دارد. یادداشت و پیشرفت در همان مرورگر ذخیره می‌شوند.
-- **منبع این صفحه در GitHub** فایل متناظر همان نسخه را باز می‌کند. مسیرها و اثرانگشت فایل‌های منتشرشده در `static/source-mirror.json` آمده‌اند. فایل خام با فایلِ داخل مخزن بایت‌به‌بایت بررسی می‌شود.
-
-### تمرین و پیش‌نویس اختیاری
-
-این HTML را در هر Markdown می‌توان گذاشت. مقدار پاسخ و پیام‌ها را نویسنده تعیین می‌کند. برای چند فرم نوشتاری در یک صفحه، شناسهٔ هر فرم و نام هر فیلد را یکتا بگذار.
-
-```html
-<form data-practice="Markdown" data-retry="به پسوند md فکر کن.">
-  <label>این فایل چه فرمتی دارد؟ <input name="answer" required></label>
-  <button type="submit">بررسی</button><span role="status"></span>
-</form>
-
-<form data-worksheet="outline">
-  <label>طرح من <textarea name="draft"></textarea></label>
-  <button type="submit">کپی نوشته</button><span role="status"></span>
-</form>
-```
-
-## ساخت و پیش‌نمایش محلی
-
-به Bash، curl، Python 3، npm و نسخهٔ Node در `.node-version` نیاز داری. از ریشهٔ مخزن اجرا کن:
-
-```sh
-bash tooling/quartz/build.sh
-python3 tooling/quartz/preview.py
-```
-
-اولین دستور، نسخهٔ ثابت Quartz و وابستگی‌های قفل‌شده را می‌گیرد و خروجی‌ها را می‌آزماید. دستور دوم نشانی پیش‌نمایش را چاپ می‌کند. پس از ویرایش فایل‌ها دوباره بساز. در Windows این دستورها در WSL اجرا می‌شوند.
-
-| مسیر | کاربرد |
-| --- | --- |
-| `content/` | نوشته‌ها و پیوست‌های قابل جایگزینی |
-| `site.json` | نام و نشانی ویکی |
-| `quartz-overlay/` | تنظیمات، اجزای رابط، قلم و سبک‌های فارسی |
-| `tooling/quartz/` | ساخت، تولید خروجی، کنترل انتشار و پیش‌نمایش |
-| `.github/workflows/pages.yml` | ساخت و انتشار روی GitHub Pages |
-
-این قالب از رابط [اطلس Math 2.0](https://github.com/F1uxionF1uent/Math-2.0-MOC) استخراج شده است. Quartz تحت MIT و قلم Estedad تحت SIL Open Font License است. متن مجوز قلم در `quartz-overlay/quartz/static/Estedad-OFL.txt` قرار دارد.
+مخزن ابزار پردازش کتاب در [book-distiller](https://github.com/F1uxionF1uent/book-distiller) قرار دارد.
